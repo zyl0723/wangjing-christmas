@@ -570,7 +570,7 @@
       lightButtonText.textContent = "圣诞树已点亮 ✓";
       wishButton.disabled = false;
       treeSubtitle.textContent = "奶娃挂饰已经就位，这棵树只为王婧亮起来";
-      treeHint.textContent = "小提示：4 只奶娃都可以点，每只都藏着一句祝福";
+      treeHint.textContent = "小提示：5 排 15 只奶娃都可以点，每只都藏着一句祝福";
       fx.burst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.16, {
         count: 42,
         power: 10,

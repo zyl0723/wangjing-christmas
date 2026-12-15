@@ -1,4 +1,4 @@
-const CACHE_NAME = "wangjing-christmas-v2";
+const CACHE_NAME = "wangjing-christmas-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -51,4 +51,5 @@ self.addEventListener("fetch", (event) => {
     }))
   );
 });
+
 

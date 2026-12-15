@@ -1,9 +1,9 @@
-const CACHE_NAME = "wangjing-christmas-v3";
+const CACHE_NAME = "wangjing-christmas-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=4",
+  "./app.js?v=4",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
   "./assets/icon-192.png",
@@ -51,5 +51,6 @@ self.addEventListener("fetch", (event) => {
     }))
   );
 });
+
 
 

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061d1b">
+  <meta name="description" content="送给王婧的专属圣诞互动小站：摇一摇水晶球、拆开圣诞卡，再点亮挂着奶娃的圣诞树。">
+  <meta property="og:title" content="王婧的专属圣诞奇遇">
+  <meta property="og:description" content="叮咚！这里有一份只属于王婧的圣诞礼物，请查收。">
+  <meta property="og:type" content="website">
+  <title>王婧的专属圣诞奇遇 · Merry Christmas</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#scene-tree">跳到圣诞树</a>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-go="cover" aria-label="回到开场">
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span>For 王婧</span>
+    </button>
+
+    <nav class="route-dots" aria-label="场景导航">
+      <button type="button" class="route-dot is-active" data-go="cover" aria-label="开场" aria-current="step"></button>
+      <button type="button" class="route-dot" data-go="globe" aria-label="心愿水晶球"></button>
+      <button type="button" class="route-dot" data-go="letter" aria-label="圣诞卡片"></button>
+      <button type="button" class="route-dot" data-go="tree" aria-label="专属圣诞树"></button>
+    </nav>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="开启背景音乐" aria-pressed="false">
+      <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="m16.5 9.5 4 5m0-5-4 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M15.2 9.2a4 4 0 0 1 0 5.6m2.2-7.8a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="scenes">
+    <!-- 01 · 开场 -->
+    <section class="scene scene-cover is-active" id="scene-cover" data-scene="cover" aria-labelledby="cover-title">
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <p class="eyebrow reveal-item"><span></span>A LITTLE CHRISTMAS GIFT<span></span></p>
+          <h1 class="cover-title reveal-item" id="cover-title">
+            <span class="title-script">Merry</span>
+            <span class="title-main">Christmas</span>
+          </h1>
+          <div class="recipient reveal-item">
+            <span>致</span>
+            <strong>王婧</strong>
+            <span>收</span>
+          </div>
+          <p class="cover-lead reveal-item">今晚有一份小小的惊喜，<br>想穿过雪花，轻轻落在你手心。</p>
+          <div class="cover-action reveal-item">
+            <button class="primary-btn" type="button" data-next="globe">
+              <span>拆开我的圣诞礼物</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="micro-hint"><span class="pulse-dot"></span>轻点开启 · 一共 3 站小惊喜</p>
+          </div>
+        </div>
+
+        <div class="cover-art reveal-item" aria-hidden="true">
+          <div class="halo-rings">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="gift-orbit orbit-one"><i>✦</i></div>
+          <div class="gift-orbit orbit-two"><i>❄</i></div>
+          <div class="gift-wrap">
+            <div class="gift-shadow"></div>
+            <div class="gift-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="gift-lid">
+              <span class="lid-ribbon"></span>
+            </div>
+            <div class="gift-box">
+              <span class="box-ribbon-v"></span>
+              <span class="box-ribbon-h"></span>
+              <span class="box-shine"></span>
+              <span class="wax-seal">婧</span>
+            </div>
+            <div class="gift-tag">
+              <span>To</span>
+              <strong>王婧</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cover-snowbank" aria-hidden="true"></div>
+    </section>
+
+    <!-- 02 · 水晶球 -->
+    <section class="scene scene-globe" id="scene-globe" data-scene="globe" aria-labelledby="globe-title" aria-hidden="true">
+      <div class="scene-inner globe-layout">
+        <div class="section-copy">
+          <p class="eyebrow"><span></span>01 · A WISH IN THE SNOW<span></span></p>
+          <h2 id="globe-title">摇一摇，<em>接住今晚的祝福</em></h2>
+          <p class="section-lead">把小心愿放进水晶球里。<br>轻轻晃一下，看看今晚的圣诞魔法想对你说什么。</p>
+        </div>
+
+        <div class="globe-stage">
+          <button class="snow-globe" id="globeButton" type="button" aria-label="摇一摇水晶球，抽取一句圣诞祝福">
+            <span class="globe-aura" aria-hidden="true"></span>
+            <span class="globe-dome">
+              <span class="globe-scene" aria-hidden="true">
+                <span class="globe-moon"></span>
+                <span class="globe-star s1">✦</span>
+                <span class="globe-star s2">✧</span>
+                <span class="globe-star s3">✦</span>
+                <svg class="mini-tree" viewBox="0 0 150 170">
+                  <defs>
+                    <linearGradient id="miniPine" x1="0" x2="1">
+                      <stop offset="0" stop-color="#1d7a5d"/><stop offset=".55" stop-color="#0b4c3c"/><stop offset="1" stop-color="#062f2a"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="69" y="132" width="12" height="25" rx="4" fill="#6e3d27"/>
+                  <path d="M75 27 129 126c-18 5-36 4-54-3-18 7-36 8-54 3L75 27Z" fill="url(#miniPine)"/>
+                  <path d="M75 8 105 70c-10 3-20 2-30-3-10 5-20 6-30 3L75 8Z" fill="#14664f"/>
+                  <path d="M75 8 65 30l10-5 10 5-10-22Z" fill="#f6d477"/>
+                  <g fill="#f5c560">
+                    <circle cx="49" cy="96" r="3"/><circle cx="100" cy="105" r="3"/><circle cx="76" cy="74" r="2.5"/><circle cx="62" cy="119" r="2.5"/><circle cx="94" cy="84" r="2.5"/>
+                  </g>
+                  <g fill="#df4e4e"><circle cx="59" cy="88" r="4.5"/><circle cx="89" cy="116" r="4"/><circle cx="107" cy="93" r="3.5"/></g>
+                </svg>
+                <span class="globe-hill hill-one"></span>
+                <span class="globe-hill hill-two"></span>
+                <span class="globe-flake f1"></span><span class="globe-flake f2"></span><span class="globe-flake f3"></span>
+                <span class="globe-flake f4"></span><span class="globe-flake f5"></span><span class="globe-flake f6"></span>
+                <span class="globe-flake f7"></span><span class="globe-flake f8"></span><span class="globe-flake f9"></span>
+                <span class="globe-flake f10"></span><span class="globe-flake f11"></span><span class="globe-flake f12"></span>
+              </span>
+              <span class="globe-shine" aria-hidden="true"></span>
+            </span>
+            <span class="globe-base" aria-hidden="true">
+              <span class="base-rim"></span>
+              <span class="base-plaque">WANG JING · 2026</span>
+            </span>
+          </button>
+
+          <div class="fortune-card" id="fortuneCard" aria-live="polite">
+            <span class="fortune-label" id="fortuneLabel">轻轻摇一下</span>
+            <p id="fortuneText">圣诞魔法正在悄悄准备一句话……</p>
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <button class="primary-btn" id="shakeButton" type="button"><span>摇一摇水晶球</span><span aria-hidden="true">✦</span></button>
+          <button class="secondary-btn" type="button" data-next="letter"><span>把祝福收进圣诞卡</span><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 圣诞卡 -->
+    <section class="scene scene-letter" id="scene-letter" data-scene="letter" aria-labelledby="letter-title" aria-hidden="true">
+      <div class="scene-inner letter-layout">
+        <div class="section-copy letter-heading">
+          <p class="eyebrow"><span></span>02 · A LETTER FOR YOU<span></span></p>
+          <h2 id="letter-title">有一张小卡片，<em>想悄悄递给你</em></h2>
+          <p class="section-lead">轻点信封上的火漆印，拆开属于王婧的圣诞来信。</p>
+        </div>
+
+        <div class="letter-stage">
+          <button class="wax-trigger" id="letterButton" type="button" aria-label="打开写给王婧的圣诞卡" aria-expanded="false">
+            <span class="envelope-back" aria-hidden="true"></span>
+            <span class="letter-paper" aria-hidden="true">
+              <span class="paper-date">25 · DEC · 2026</span>
+              <strong>亲爱的王婧：</strong>
+              <span class="paper-line">圣诞快乐呀。</span>
+              <span class="paper-line">愿你眼里有星光，心里有热爱；</span>
+              <span class="paper-line">想要的美好都如约而至，</span>
+              <span class="paper-line">所有小烦恼都在雪里融化。</span>
+              <span class="paper-line paper-line-gap">不管今年走过多少路，</span>
+              <span class="paper-line">记得总有人在悄悄祝你开心。</span>
+              <span class="paper-sign">—— 一份惦记你的圣诞礼物</span>
+              <span class="paper-stamp" aria-hidden="true">✉</span>
+            </span>
+            <span class="envelope-front" aria-hidden="true">
+              <span class="env-fold fold-left"></span>
+              <span class="env-fold fold-right"></span>
+              <span class="env-fold fold-bottom"></span>
+              <span class="env-to">TO · <b>王婧</b></span>
+              <span class="env-seal" id="envSeal">
+                <span class="seal-star">✦</span>
+                <strong>婧</strong>
+                <small>OPEN ME</small>
+              </span>
+              <span class="env-snow">❄</span>
+            </span>
+          </button>
+          <p class="letter-tip" id="letterTip">轻点火漆印，拆开这封信</p>
+        </div>
+
+        <div class="scene-actions letter-actions">
+          <button class="primary-btn is-waiting" id="toTreeButton" type="button" data-next="tree" disabled>
+            <span>去王婧的专属圣诞树</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="text-btn" id="replayLetterButton" type="button" hidden>再把信封装回去</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 专属圣诞树 -->
+    <section class="scene scene-tree" id="scene-tree" data-scene="tree" aria-labelledby="tree-title" aria-hidden="true">
+      <div class="tree-shell">
+        <header class="tree-heading">
+          <p class="eyebrow"><span></span>03 · YOUR CHRISTMAS TREE<span></span></p>
+          <h2 id="tree-title">王婧的<em>专属圣诞树</em></h2>
+          <p id="treeSubtitle">先点一点树上的小挂饰，再亲手点亮它吧</p>
+        </header>
+
+        <div class="tree-stage" id="treeStage">
+          <div class="tree-backlight" aria-hidden="true"></div>
+          <div class="tree-ground-glow" aria-hidden="true"></div>
+
+          <svg class="tree-svg" viewBox="0 0 600 760" role="img" aria-label="一棵缀满彩灯、彩球与奶娃挂饰的圣诞树">
+            <defs>
+              <linearGradient id="potGrad" x1="0" x2="1">
+                <stop offset="0" stop-color="#7e1727"/><stop offset=".45" stop-color="#c43043"/><stop offset="1" stop-color="#71101f"/>
+              </linearGradient>
+              <linearGradient id="pineDeep" x1=".15" y1="0" x2=".85" y2="1">
+                <stop offset="0" stop-color="#18745a"/><stop offset=".45" stop-color="#0b4b3d"/><stop offset="1" stop-color="#052d29"/>
+              </linearGradient>
+              <linearGradient id="pineMid" x1=".1" y1="0" x2=".9" y2="1">
+                <stop offset="0" stop-color="#258567"/><stop offset=".48" stop-color="#0e5746"/><stop offset="1" stop-color="#07352f"/>
+              </linearGradient>
+              <linearGradient id="pineTop" x1=".1" y1="0" x2=".9" y2="1">
+                <stop offset="0" stop-color="#329b76"/><stop offset=".5" stop-color="#12634f"/><stop offset="1" stop-color="#083c33"/>
+              </linearGradient>
+              <linearGradient id="snowGrad" x1="0" x2="1">
+                <stop offset="0" stop-color="#f7fff9"/><stop offset="1" stop-color="#b7e0d5"/>
+              </linearGradient>
+              <radialGradient id="baubleRed" cx=".35" cy=".28" r=".75">
+                <stop offset="0" stop-color="#ffc4bd"/><stop offset=".22" stop-color="#f25b61"/><stop offset=".7" stop-color="#b91832"/><stop offset="1" stop-color="#6e0e22"/>
+              </radialGradient>
+              <radialGradient id="baubleGold" cx=".35" cy=".28" r=".75">
+                <stop offset="0" stop-color="#fff7c8"/><stop offset=".28" stop-color="#ffd36d"/><stop offset=".72" stop-color="#d99732"/><stop offset="1" stop-color="#87501a"/>
+              </radialGradient>
+              <radialGradient id="baubleCream" cx=".35" cy=".28" r=".75">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fff4d9"/><stop offset=".8" stop-color="#d7bd8d"/><stop offset="1" stop-color="#92744f"/>
+              </radialGradient>
+              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="8" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="farGlow" x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="14"/>
+              </filter>
+              <filter id="treeShadow" x="-30%" y="-20%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#010d0c" flood-opacity=".55"/>
+              </filter>
+            </defs>
+
+            <!-- 地面光晕与树影 -->
+            <ellipse cx="300" cy="712" rx="238" ry="29" fill="#8fe7c8" opacity=".13" filter="url(#farGlow)"/>
+            <ellipse cx="300" cy="718" rx="156" ry="18" fill="#010d0c" opacity=".55" filter="url(#farGlow)"/>
+
+            <!-- 树干与花盆 -->
+            <g filter="url(#treeShadow)">
+              <path d="M269 588h62l-5 55h-52l-5-55Z" fill="#6f3d24"/>
+              <path d="M271 612h58l2 25h-62l2-25Z" fill="#4e2b1c" opacity=".6"/>
+              <path d="M211 632h178l-22 82c-3 12-14 20-27 20H260c-13 0-24-8-27-20l-22-82Z" fill="url(#potGrad)"/>
+              <rect x="202" y="623" width="196" height="25" rx="12.5" fill="#d04654"/>
+              <rect x="207" y="628" width="186" height="7" rx="3.5" fill="#ff9197" opacity=".45"/>
+              <path d="M235 660c31 12 99 12 130 0v44c-33 14-97 14-130 0v-44Z" fill="#8f1728" opacity=".58"/>
+              <path d="M300 659 308 674l17 2-12 12 3 17-16-8-16 8 3-17-12-12 17-2 8-15Z" fill="#f5cc76"/>
+              <path d="M238 642h6v8h-6zm119 0h6v8h-6zm-96 61h2v3h-2zm121-2h2v3h-2z" fill="#f8d683" opacity=".6"/>
+            </g>
+
+            <!-- 树身：三层错落叠片 -->
+            <g filter="url(#treeShadow)">
+              <path d="M300 303C335 372 430 552 541 624c-63 28-165 26-241 7-76 19-178 21-241-7C170 552 265 372 300 303Z" fill="url(#pineDeep)"/>
+              <path d="M300 303C322 360 365 490 401 631c-31 4-66 3-101-3-35 6-70 7-101 3 36-141 79-271 101-328Z" fill="#1b765d" opacity=".45"/>
+              <path d="M300 229c29 67 112 237 183 307-52 24-127 20-183 5-56 15-131 19-183-5 71-70 154-240 183-307Z" fill="url(#pineMid)"/>
+              <path d="M300 229c19 49 61 155 94 307-31 5-63 4-94-3-31 7-63 8-94 3 33-152 75-258 94-307Z" fill="#238060" opacity=".42"/>
+              <path d="M300 139c25 58 87 184 132 273-39 19-87 17-132 5-45 12-93 14-132-5 45-89 107-215 132-273Z" fill="url(#pineTop)"/>
+              <path d="M300 139c15 43 44 112 66 202-22 8-44 8-66 1-22 7-44 7-66-1 22-90 51-159 66-202Z" fill="#35a17c" opacity=".34"/>
+            </g>
+
+            <!-- 枝头积雪 -->
+            <g fill="url(#snowGrad)" opacity=".92">
+              <path d="M90 611c31 6 57-7 87-6 22 1 39 12 61 7 21-5 33-12 62-7 31 5 57-3 84 1 22 3 37 12 60 7 16-4 30-3 46 2-61 21-148 20-205 7-64 15-141 16-195-11Z" opacity=".72"/>
+              <path d="M136 520c26 2 46-10 70-8 26 2 43 13 64 7 20-6 40-10 65-3 24 7 43 1 63-2 17-3 30 3 47 5-46 19-105 18-155 7-49 11-108 13-154-6Z" opacity=".68"/>
+              <path d="M180 403c22 0 37-10 57-8 19 2 34 10 52 6 20-5 36-8 55-2 17 5 30 2 44 2-38 16-82 15-120 7-39 9-84 8-115-2 9-3 18-3 27-3Z" opacity=".64"/>
+            </g>
+
+            <!-- 枝片纹理 -->
+            <g fill="none" stroke="#77c8a4" stroke-linecap="round" opacity=".22">
+              <path d="M134 598c40-19 75-34 112-45m86 42c42-13 86-35 123-67M170 582c33-10 61-25 89-42m129 25c31-15 56-34 77-56" stroke-width="2.2"/>
+              <path d="M176 505c29-15 55-29 82-45m42 33c30-7 64-25 92-49m-46-22c25-10 46-24 62-43m-152 8c20-10 38-24 52-41" stroke-width="2"/>
+              <path d="M211 392c17-8 31-19 43-31m50 27c17-8 33-20 46-35m-69-33c12-7 22-17 30-29" stroke-width="1.8"/>
+            </g>
+
+            <!-- 金色串灯线 -->
+            <g fill="none" stroke="#e4b75e" stroke-width="2.4" stroke-linecap="round" opacity=".72">
+              <path class="light-wire" d="M150 545c27 24 51 30 82 14 31-17 65 9 94 10 31 1 48-27 78-19 23 6 40 8 62-4"/>
+              <path class="light-wire" d="M185 445c19 21 39 25 63 11 25-14 52 7 77 7 24 0 40-22 64-15 18 5 33 3 49-7"/>
+              <path class="light-wire" d="M220 350c14 15 29 18 48 8 21-11 41 5 61 5 18 0 33-15 50-10 14 4 28 2 40-5"/>
+            </g>
+
+            <!-- 彩灯（点亮时依次发光） -->
+            <g class="bulbs">
+              <circle class="bulb b-gold" style="--i:0" cx="161" cy="556" r="5"/><circle class="bulb b-red" style="--i:1" cx="185" cy="565" r="5"/>
+              <circle class="bulb b-cream" style="--i:2" cx="211" cy="563" r="5"/><circle class="bulb b-gold" style="--i:3" cx="238" cy="555" r="5"/>
+              <circle class="bulb b-red" style="--i:4" cx="266" cy="559" r="5"/><circle class="bulb b-gold" style="--i:5" cx="295" cy="570" r="5"/>
+              <circle class="bulb b-cream" style="--i:6" cx="326" cy="573" r="5"/><circle class="bulb b-red" style="--i:7" cx="358" cy="568" r="5"/>
+              <circle class="bulb b-gold" style="--i:8" cx="389" cy="557" r="5"/><circle class="bulb b-cream" style="--i:9" cx="421" cy="563" r="5"/>
+              <circle class="bulb b-red" style="--i:10" cx="454" cy="552" r="5"/>
+              <circle class="bulb b-red" style="--i:11" cx="194" cy="452" r="4.7"/><circle class="bulb b-gold" style="--i:12" cx="220" cy="458" r="4.7"/>
+              <circle class="bulb b-cream" style="--i:13" cx="247" cy="452" r="4.7"/><circle class="bulb b-red" style="--i:14" cx="274" cy="447" r="4.7"/>
+              <circle class="bulb b-gold" style="--i:15" cx="302" cy="457" r="4.7"/><circle class="bulb b-cream" style="--i:16" cx="330" cy="461" r="4.7"/>
+              <circle class="bulb b-red" style="--i:17" cx="359" cy="454" r="4.7"/><circle class="bulb b-gold" style="--i:18" cx="387" cy="446" r="4.7"/>
+              <circle class="bulb b-cream" style="--i:19" cx="414" cy="450" r="4.7"/><circle class="bulb b-red" style="--i:20" cx="435" cy="444" r="4.7"/>
+              <circle class="bulb b-gold" style="--i:21" cx="228" cy="357" r="4.5"/><circle class="bulb b-red" style="--i:22" cx="252" cy="362" r="4.5"/>
+              <circle class="bulb b-cream" style="--i:23" cx="276" cy="355" r="4.5"/><circle class="bulb b-gold" style="--i:24" cx="300" cy="362" r="4.5"/>
+              <circle class="bulb b-red" style="--i:25" cx="326" cy="357" r="4.5"/><circle class="bulb b-cream" style="--i:26" cx="352" cy="361" r="4.5"/>
+              <circle class="bulb b-gold" style="--i:27" cx="376" cy="352" r="4.5"/>
+            </g>
+
+            <!-- 静态彩球 -->
+            <g class="baubles">
+              <g transform="translate(128 572)"><path d="M0-16c5 0 8 3 8 8" fill="none" stroke="#e8bd66" stroke-width="2.5"/><circle r="15" fill="url(#baubleRed)"/><ellipse cx="-5" cy="-6" rx="4" ry="2.5" fill="#fff" opacity=".62" transform="rotate(-30 -5 -6)"/></g>
+              <g transform="translate(475 572)"><path d="M0-16c-5 0-8 3-8 8" fill="none" stroke="#e8bd66" stroke-width="2.5"/><circle r="14" fill="url(#baubleGold)"/><ellipse cx="-4" cy="-5" rx="3.5" ry="2" fill="#fff" opacity=".62"/></g>
+              <g transform="translate(164 486)"><circle r="12" fill="url(#baubleGold)"/><ellipse cx="-4" cy="-5" rx="3" ry="1.8" fill="#fff" opacity=".6"/></g>
+              <g transform="translate(453 486)"><circle r="12" fill="url(#baubleCream)"/><ellipse cx="-4" cy="-5" rx="3" ry="1.8" fill="#fff" opacity=".72"/></g>
+              <g transform="translate(209 389)"><circle r="10.5" fill="url(#baubleCream)"/><ellipse cx="-3" cy="-4" rx="2.5" ry="1.5" fill="#fff" opacity=".75"/></g>
+              <g transform="translate(392 391)"><circle r="10.5" fill="url(#baubleRed)"/><ellipse cx="-3" cy="-4" rx="2.5" ry="1.5" fill="#fff" opacity=".62"/></g>
+              <g transform="translate(339 586)"><circle r="11" fill="url(#baubleRed)"/><ellipse cx="-4" cy="-4" rx="3" ry="1.7" fill="#fff" opacity=".6"/></g>
+              <g transform="translate(245 597)"><circle r="9.5" fill="url(#baubleGold)"/></g>
+              <g fill="#f5d17e"><path d="m122 516 3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-7Zm358 43 2.5 5.5 6 .8-4.5 4 .1 6-5.1-3-5.2 3 .2-6-4.5-4 6-.8 2.5-5.5Zm-283-124 2.4 5.2 5.7.8-4.2 3.9.1 5.7-5-2.8-4.9 2.8.1-5.7-4.3-3.9 5.8-.8 2.3-5.2Z"/></g>
+            </g>
+
+            <!-- 树下礼盒 -->
+            <g>
+              <g transform="translate(112 647)">
+                <rect x="0" y="12" width="68" height="55" rx="6" fill="#b92138"/><rect x="-5" y="6" width="78" height="17" rx="4" fill="#e04958"/>
+                <path d="M28 7h13v60H28z" fill="#f5cc74"/><path d="M0 34h68v11H0z" fill="#f5cc74"/>
+                <path d="M35 7C18-9 7 2 20 10c4 3 10 1 15-3Zm0 0c17-16 28-5 15 3-4 3-10 1-15-3Z" fill="#f5cc74"/>
+              </g>
+              <g transform="translate(427 657)">
+                <rect x="0" y="10" width="62" height="48" rx="6" fill="#f1d8a1"/><rect x="-4" y="5" width="70" height="15" rx="4" fill="#fff1ce"/>
+                <path d="M25 5h12v53H25z" fill="#c22a40"/><path d="M0 30h62v10H0z" fill="#c22a40"/>
+                <path d="M31 5C17-8 8 1 19 8c4 2 8 1 12-3Zm0 0c14-13 23-4 12 3-4 2-8 1-12-3Z" fill="#c22a40"/>
+              </g>
+            </g>
+
+            <!-- 树顶光点 -->
+            <circle cx="300" cy="118" r="56" fill="#ffd26d" opacity=".11" filter="url(#farGlow)"/>
+          </svg>
+
+          <!-- 树顶星星 -->
+          <button class="tree-star" id="treeStar" type="button" aria-label="点亮树顶星星">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <radialGradient id="starGold" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffbd9"/><stop offset=".36" stop-color="#ffe28a"/><stop offset=".76" stop-color="#eeae3c"/><stop offset="1" stop-color="#b76c1b"/></radialGradient>
+                <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path d="m60 8 13.7 29.7L106 42.1 81.9 64.8 88.6 97 60 80.4 31.4 97l6.7-32.2L14 42.1l32.3-4.4L60 8Z" fill="url(#starGold)" stroke="#fff1b1" stroke-width="1.6" filter="url(#starGlow)"/>
+              <path d="m60 22 7 16 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2 7-16Z" fill="#fff9d6" opacity=".42"/>
+            </svg>
+          </button>
+
+          <!-- 奶娃挂饰：由用户提供照片抠图制作 -->
+          <button class="naiwa-ornament naiwa-one" type="button" aria-label="点一下树上的奶娃挂饰" data-msg="叮！奶娃说：王婧今天也要开开心心。">
+            <span class="n-thread" aria-hidden="true"></span>
+            <span class="n-bow" aria-hidden="true"><i></i><i></i></span>
+            <span class="n-loop" aria-hidden="true"></span>
+            <img src="./assets/naiwa-cutout.webp" alt="" width="461" height="900">
+          </button>
+          <button class="naiwa-ornament naiwa-two" type="button" aria-label="点一下树左边的奶娃挂饰" data-msg="这只奶娃把好运挂得高高的：愿王婧事事顺心！">
+            <span class="n-thread" aria-hidden="true"></span>
+            <span class="n-bow" aria-hidden="true"><i></i><i></i></span>
+            <span class="n-loop" aria-hidden="true"></span>
+            <img src="./assets/naiwa-cutout.webp" alt="" width="461" height="900">
+          </button>
+          <button class="naiwa-ornament naiwa-three" type="button" aria-label="点一下树右边的奶娃挂饰" data-msg="奶娃悄悄说：今年的小烦恼，统统雪藏。">
+            <span class="n-thread" aria-hidden="true"></span>
+            <span class="n-bow" aria-hidden="true"><i></i><i></i></span>
+            <span class="n-loop" aria-hidden="true"></span>
+            <img src="./assets/naiwa-cutout.webp" alt="" width="461" height="900">
+          </button>
+          <button class="naiwa-ornament naiwa-four" type="button" aria-label="点一下树下的大号奶娃挂饰" data-msg="大号奶娃已签收愿望：王婧的期待，都会有回响。">
+            <span class="n-thread" aria-hidden="true"></span>
+            <span class="n-bow" aria-hidden="true"><i></i><i></i></span>
+            <span class="n-loop" aria-hidden="true"></span>
+            <img src="./assets/naiwa-cutout.webp" alt="" width="461" height="900">
+          </button>
+
+          <div class="naiwa-toast" id="naiwaToast" role="status" aria-live="polite"></div>
+          <div class="tree-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="tree-controls">
+          <button class="primary-btn light-btn" id="lightTreeButton" type="button">
+            <span class="btn-sparkle" aria-hidden="true">✦</span>
+            <span id="lightButtonText">点亮王婧的圣诞树</span>
+          </button>
+          <button class="secondary-btn compact" id="snowButton" type="button"><span aria-hidden="true">❄</span> 再下一场雪</button>
+          <button class="secondary-btn compact wish-btn" id="wishButton" type="button" disabled><span aria-hidden="true">♡</span> 收下祝福</button>
+        </div>
+        <p class="tree-hint" id="treeHint">小提示：树上的 4 只奶娃都可以点一下</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 最终祝福弹层 -->
+  <div class="wish-modal" id="wishModal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal aria-label="关闭祝福卡片"></button>
+    <div class="wish-dialog" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      <div class="wish-snowline" aria-hidden="true"><span>✦</span><i></i><span>❄</span><i></i><span>✦</span></div>
+      <p class="wish-kicker">A WISH FOR WANG JING</p>
+      <h2 id="wishTitle">王婧，<em>圣诞快乐</em></h2>
+      <div class="wish-divider"><span></span><i>✦</i><span></span></div>
+      <p class="wish-body">愿今年的所有心愿，都被温柔接住；<br>愿以后每一个冬天，都有光、有惊喜，<br>也有藏在日常里的小开心。</p>
+      <p class="wish-sign">—— 你的专属圣诞小站</p>
+      <div class="wish-actions">
+        <button class="primary-btn" type="button" data-close-modal><span>把祝福收进心里</span><span aria-hidden="true">♡</span></button>
+        <button class="text-btn" id="shareButton" type="button">把这份圣诞奇遇分享出去</button>
+      </div>
+      <p class="share-feedback" id="shareFeedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="global-toast" id="globalToast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">请开启 JavaScript 来体验这份圣诞礼物。</div></noscript>
+</body>
+</html>

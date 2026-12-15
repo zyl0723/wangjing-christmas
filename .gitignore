@@ -1,0 +1,13 @@
+# 本地处理文件与预览不提交到公开仓库
+working/
+previews/
+source-assets/
+*.pid
+Thumbs.db
+.DS_Store
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+npm-cache/
